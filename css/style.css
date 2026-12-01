@@ -1,6 +1,20 @@
 /* ============================================================
    LOOK & FEEL: change colours and fonts in the first block.
    ============================================================ */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../Font/InstrumentSerif-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../Font/InstrumentSerif-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   --bg:      #f2f4f7;
   --surface: #ffffff;
@@ -9,8 +23,8 @@
   --line:    #d9dfe6;
   --accent:  #2b4eff;   /* links and highlights */
 
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body:    "Newsreader", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body:    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius: 10px;
   --wrap: 62rem;
 }
@@ -34,7 +48,20 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 1.15rem/1.65 var(--font-body);
   min-height: 100vh; display: flex; flex-direction: column;
+  position: relative; isolation: isolate;
 }
+body[data-page="home"] main::before,
+body[data-page="about"] main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0; right: clamp(1rem, 5vw, 5rem);
+  width: min(620px, 80vw); aspect-ratio: 339 / 293;
+  background: url("../images/back_1.svg") no-repeat center / contain;
+  opacity: .6;
+}
+body > header, body > main, body > footer { position: relative; z-index: 1; }
 main { flex: 1; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 3rem 1.25rem 4rem; }
 img { max-width: 100%; display: block; }
 a { color: var(--accent); text-underline-offset: 0.18em; }
@@ -43,12 +70,14 @@ a:hover { text-decoration-thickness: 2px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; z-index: 10; }
 
-h1, h2, h3, .brand, nav, button, .meta, .tags, .links {
+h1, .brand {
   font-family: var(--font-display);
+  font-weight: 400;
 }
-h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 2rem; letter-spacing: -0.02em; }
-h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 .4rem; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 2rem; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 .4rem; }
 h3 { font-size: 1.1rem; margin: 1.6rem 0 .3rem; }
+nav, button, .meta, .tags, .links { font-family: var(--font-body); }
 p { margin: 0 0 1rem; }
 
 /* ---------- header / footer ---------- */
@@ -57,11 +86,23 @@ p { margin: 0 0 1rem; }
   display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
 }
 #site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
-.brand { font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; margin-right: auto; }
-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 1rem; }
+.brand { font-size: 1.15rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 1rem; letter-spacing: .01em; }
 nav a { color: var(--muted); text-decoration: none; padding: .2rem 0; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav .project-menu { position: relative; width: max-content; margin: 0; }
+nav .project-menu > summary { list-style: none; cursor: pointer; color: var(--muted); padding: .2rem 0; font-family: var(--font-body); }
+nav .project-menu[open] > summary { margin-bottom: 0; }
+nav .project-menu > summary::-webkit-details-marker { display: none; }
+nav .project-menu > summary:hover { color: var(--ink); }
+nav .project-submenu {
+  position: absolute; top: 100%; left: -.75rem; z-index: 2;
+  min-width: max-content; padding: .4rem .75rem; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 .4rem 1rem rgb(0 0 0 / 10%);
+}
+nav .project-submenu a { padding: .3rem 0; border: 0; }
 #theme {
   font-size: .9rem; background: none; color: var(--muted); cursor: pointer;
   border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem;
@@ -75,11 +116,11 @@ nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accen
 
 /* ---------- home ---------- */
 .hero { padding: 2rem 0 3.5rem; max-width: 44rem; }
-.hero h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: .6rem; }
-.tagline { font-family: var(--font-display); font-size: 1.35rem; color: var(--muted); margin-bottom: 1.5rem; }
+.hero h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); margin-bottom: .6rem; }
+.tagline { font-size: 1.35rem; color: var(--muted); margin-bottom: 1.5rem; }
 section { margin-top: 3rem; }
 section > h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
-.more { margin-top: 1.25rem; font-family: var(--font-display); }
+.more { margin-top: 1.25rem; }
 
 /* ---------- text ---------- */
 .prose { max-width: 40rem; }
@@ -107,7 +148,7 @@ section > h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
 .tags li { border: 1px solid var(--line); border-radius: 999px; padding: .1rem .65rem; color: var(--muted); }
 
 details { margin: 0 0 1rem; }
-summary { cursor: pointer; font-family: var(--font-display); font-size: .95rem; color: var(--accent); }
+summary { cursor: pointer; font-family: var(--font-body); font-size: .95rem; color: var(--accent); }
 details[open] summary { margin-bottom: .8rem; }
 
 /* ---------- university entries (a timeline-like list) ---------- */
@@ -122,7 +163,6 @@ details[open] summary { margin-bottom: .8rem; }
 .post-row h2 a { color: var(--ink); text-decoration: none; }
 .post-row h2 a:hover { color: var(--accent); }
 .post-row p:last-child { margin: 0; color: var(--muted); }
-.back { font-family: var(--font-display); }
 .post h1 { margin-bottom: .5rem; }
 
 @media (prefers-reduced-motion: no-preference) {

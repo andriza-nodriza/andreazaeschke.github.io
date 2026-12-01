@@ -9,8 +9,13 @@ window.SITE = {
   // The top menu. "href" must match a real .html file in this folder.
   nav: [
     { label: "About",      href: "about.html" },
-    { label: "University", href: "university.html" },
-    { label: "Projects",   href: "projects.html" },
+    {
+      label: "Projects",
+      children: [
+        { label: "University projects", href: "university.html" },
+        { label: "Personal projects",  href: "projects.html" }
+      ]
+    },
     { label: "Interests",  href: "interests.html" },
     { label: "Notes",      href: "notes.html" }
   ],

@@ -26,7 +26,7 @@ window.CONTENT = {
 
   /* ---------- ABOUT ---------- */
   about: {
-    photo: "images/me.svg",
+    photo: "images/andrea.svg",
     photoAlt: "Portrait of me",
     body: `
 Hi, I'm Andrea. I'm on my 5th semester of the DDIT program at the IT-University of Copenhagen.

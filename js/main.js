@@ -60,10 +60,27 @@
       <div class="bar">
         <a class="brand" href="index.html">${esc(S.name)}</a>
         <nav aria-label="Main">
-          ${S.nav.map((n) => `<a href="${esc(n.href)}"${n.href === here ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
+          ${S.nav.map((n) => n.children
+            ? `<details class="project-menu"><summary>${esc(n.label)}</summary><div class="project-submenu">
+                ${n.children.map((child) => `<a href="${esc(child.href)}"${child.href === here ? ' aria-current="page"' : ""}>${esc(child.label)}</a>`).join("")}
+              </div></details>`
+            : `<a href="${esc(n.href)}"${n.href === here ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
         </nav>
         <button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
       </div>`;
+    const projectMenu = $(".project-menu");
+    if (projectMenu) {
+      projectMenu.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") projectMenu.open = true;
+      });
+      projectMenu.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "mouse") return;
+        if (!projectMenu.contains(document.activeElement)) projectMenu.open = false;
+      });
+      projectMenu.addEventListener("focusout", (event) => {
+        if (!projectMenu.contains(event.relatedTarget)) projectMenu.open = false;
+      });
+    }
     $("#site-footer").innerHTML = `
       <div class="bar">
         <p>© ${new Date().getFullYear()} ${esc(S.name)}</p>
