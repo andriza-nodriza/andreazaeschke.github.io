@@ -51,7 +51,7 @@ you care about, what you're looking for (an internship, collaborators, a job).
     {
       title: "Music production",
       text: "I have my own little improvised home studio where I produce snippets of music. ",
-      image: "images/placeholder-4.svg",
+      image: "images/music_setup.svg",
       imageAlt: ""
     },
     {

@@ -69,7 +69,7 @@
     const here = location.pathname.split("/").pop() || "index.html";
     $("#site-header").innerHTML = `
       <div class="bar">
-        <a class="brand" href="index.html">${esc(S.name)}</a>
+        <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.svg" alt="${esc(S.name)}"></a>
         <nav aria-label="Main">
           ${S.nav.map((n) => `<a href="${esc(n.href)}"${n.href === here ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
         </nav>

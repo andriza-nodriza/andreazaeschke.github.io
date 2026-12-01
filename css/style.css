@@ -23,7 +23,7 @@
   --line:    #d9dfe6; /* Borders and dividers */
   --accent:  #700b17; /* Links and highlights */
   --home-background-light: url("../images/back_light.svg"); /* Replace with the light-mode background image */
-  --home-background-dark:  url("../images/back_1.svg"); /* Replace with the dark-mode background image */
+  --home-background-dark:  url("../images/back_dark.svg"); /* Replace with the dark-mode background image */
   --home-background-image: var(--home-background-light);
 
   --font-display: "Instrument Serif", Georgia, serif; /* Main titles and site name */
@@ -66,7 +66,7 @@ body[data-page="about"] main::before {
   pointer-events: none;
   top: 0; /* Main starts just below the navigation divider */
   right: calc(50% - 50vw); /* Align the image with the viewport, beyond the centered content column */
-  width: min(60vw, 75rem); /* Scale with the screen, up to 75rem wide */
+  width: min(50vw, 75rem); /* Scale with the screen, up to 75rem wide */
   aspect-ratio: 339 / 293; /* Preserve the original image proportions */
   background: var(--home-background-image) no-repeat center / contain;
   opacity: .6; /* Lower this to make the image fainter */
@@ -97,7 +97,8 @@ p { margin: 0 0 1rem; }
   display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
 }
 #site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
-.brand { font-size: 1.55rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand { font-size: 2.55rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand-logo { display: block; width: 12rem; height: auto; }
 nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 1rem; letter-spacing: .01em; }
 nav a { color: var(--muted); text-decoration: none; padding: .2rem 0; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--ink); }
