@@ -49,6 +49,32 @@ node scripts/build-projects.js
 
 The script discovers `.json` files in both project folders and updates `data/projects.generated.js`. Commit that generated file along with your project files so the static site displays the latest projects.
 
+## Adding a project walkthrough
+Each project gets its own page. Add process steps to its `"walkthrough"` array; each step can contain explanatory text and as many pictures as you need:
+
+```json
+"walkthrough": [
+  {
+    "title": "Research and early sketches",
+    "text": "Describe what you explored and how it informed the next step.",
+    "images": [
+      {
+        "src": "images/my-project/sketches.png",
+        "alt": "Early sketches for the project",
+        "caption": "Initial layout explorations"
+      },
+      {
+        "src": "images/my-project/transparent-detail.png",
+        "alt": "Transparent close-up of the prototype",
+        "caption": "A closer look at the prototype"
+      }
+    ]
+  }
+]
+```
+
+Put pictures in `images/` and use their relative paths. PNG and SVG pictures can keep transparent backgrounds, so the page shows through around the artwork. Every picture needs an `alt` description; captions are optional. Add more step objects to tell the story in order, and more image objects to show several pictures in a step. After editing the project JSON, run `node scripts/build-projects.js` again.
+
 ## Publishing a new note
 Copy the block inside `posts: [ ... ]`, paste it at the top, change `id`, `title`, `date`, `summary`, `body`.
 

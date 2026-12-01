@@ -49,15 +49,16 @@ you care about, what you're looking for (an internship, collaborators, a job).
   /* ---------- INTERESTS ---------- */
   interests: [
     {
-      title: "Photography",
-      text: "A sentence or a few about it. Add an image if you want one.",
+      title: "Music production",
+      text: "I have my own little improvised home studio where I produce snippets of music. ",
       image: "images/placeholder-4.svg",
       imageAlt: ""
     },
     {
-      title: "Cycling",
-      text: "Another interest.",
-      image: ""
+      title: "Bouldering",
+      text: "I have found myself enjoying climbing fake plastic walls hahah. It's a great problem-solving activity that often helps me clear my mind :))",
+      image: "images/bouldering.svg",
+      imageAlt: "Image of woman bouldering"
     },
     {
       title: "Board games",

@@ -52,6 +52,8 @@
   const tags = (arr) => arr && arr.length ? `<ul class="tags">${arr.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
   const links = (arr) => arr && arr.length
     ? `<p class="links">${arr.map((l) => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : "";
+  const projectHref = (p) =>
+    `project.html?${new URLSearchParams({ category: p.category, id: p.id })}`;
 
   /* ---------- header & footer ---------- */
   function drawChrome() {
@@ -60,27 +62,10 @@
       <div class="bar">
         <a class="brand" href="index.html">${esc(S.name)}</a>
         <nav aria-label="Main">
-          ${S.nav.map((n) => n.children
-            ? `<details class="project-menu"><summary>${esc(n.label)}</summary><div class="project-submenu">
-                ${n.children.map((child) => `<a href="${esc(child.href)}"${child.href === here ? ' aria-current="page"' : ""}>${esc(child.label)}</a>`).join("")}
-              </div></details>`
-            : `<a href="${esc(n.href)}"${n.href === here ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
+          ${S.nav.map((n) => `<a href="${esc(n.href)}"${n.href === here ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
         </nav>
         <button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
       </div>`;
-    const projectMenu = $(".project-menu");
-    if (projectMenu) {
-      projectMenu.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") projectMenu.open = true;
-      });
-      projectMenu.addEventListener("pointerleave", (event) => {
-        if (event.pointerType !== "mouse") return;
-        if (!projectMenu.contains(document.activeElement)) projectMenu.open = false;
-      });
-      projectMenu.addEventListener("focusout", (event) => {
-        if (!projectMenu.contains(event.relatedTarget)) projectMenu.open = false;
-      });
-    }
     $("#site-footer").innerHTML = `
       <div class="bar">
         <p>© ${new Date().getFullYear()} ${esc(S.name)}</p>
@@ -125,13 +110,46 @@
     },
 
     university() {
-      return `<h1>University</h1>
-        <div class="stack">${C.university.map(entry).join("")}</div>`;
+      return projectListing("university");
     },
 
     projects() {
-      return `<h1>Projects</h1>
-        <div class="grid">${C.projects.map(projectCard).join("")}</div>`;
+      return projectListing();
+    },
+
+    project() {
+      const params = new URLSearchParams(location.search);
+      const category = params.get("category");
+      const id = params.get("id");
+      const collection = category === "university" ? C.university
+        : category === "personal" ? C.projects : [];
+      const project = collection.find((p) => p.id === id);
+
+      if (!project) {
+        return `<h1>Project not found</h1>
+          <p><a href="projects.html?category=personal">Personal projects</a> · <a href="projects.html?category=university">University projects</a></p>`;
+      }
+
+      document.title = `${project.title} · ${S.name}`;
+      const categoryLabel = category === "university" ? "University project" : "Personal project";
+      const backHref = `projects.html?category=${category}`;
+      const backLabel = category === "university" ? "University projects" : "Personal projects";
+
+      return `<p class="back"><a href="${backHref}">← ${backLabel}</a></p>
+        <article class="project-page">
+          <header class="project-intro">
+            <p class="meta">${categoryLabel}${project.meta ? ` · ${esc(project.meta)}` : ""}</p>
+            <h1>${esc(project.title)}</h1>
+            <p class="project-summary">${inline(project.summary)}</p>
+            ${project.image ? `<img class="project-cover" src="${esc(safeUrl(project.image))}" alt="${esc(project.imageAlt || "")}" loading="lazy">` : ""}
+            ${tags(project.tags)}
+            ${links(project.links)}
+            ${project.details ? `<div class="project-overview prose">${md(project.details)}</div>` : ""}
+          </header>
+          ${project.walkthrough && project.walkthrough.length
+            ? `<div class="project-walkthrough">${project.walkthrough.map(projectStep).join("")}</div>`
+            : `<p class="project-walkthrough-empty">A process walkthrough is coming soon.</p>`}
+        </article>`;
     },
 
     interests() {
@@ -169,24 +187,47 @@
     return `<article class="card">
       ${img(p.image, p.imageAlt)}
       <div class="card-body">
-        <h2>${esc(p.title)}</h2>
+        <h2><a class="project-title-link" href="${esc(projectHref(p))}">${esc(p.title)}</a></h2>
         ${p.meta ? `<p class="meta">${esc(p.meta)}</p>` : ""}
         <p>${inline(p.summary)}</p>
         ${tags(p.tags)}${expandable(p.details)}${links(p.links)}
+        <p class="project-view"><a href="${esc(projectHref(p))}">View project walkthrough</a></p>
       </div></article>`;
   }
 
-  function entry(p) {
-    return `<article class="entry">
-      <div class="entry-head">
-        <h2>${esc(p.title)}</h2>
-        ${p.meta ? `<p class="meta">${esc(p.meta)}</p>` : ""}
+  function projectListing(fixedCategory) {
+    const requestedCategory = new URLSearchParams(location.search).get("category");
+    const category = fixedCategory || (requestedCategory === "university" ? "university" : "personal");
+    const projects = category === "university" ? C.university : C.projects;
+    const categoryName = category === "university" ? "University" : "Personal";
+
+    return `<h1>Projects</h1>
+      <div class="project-toggle" aria-label="Choose a project category">
+        <a href="projects.html?category=personal"${category === "personal" ? ' aria-current="page"' : ""}>Personal projects</a>
+        <a href="projects.html?category=university"${category === "university" ? ' aria-current="page"' : ""}>University projects</a>
       </div>
-      <div class="entry-body">
-        ${img(p.image, p.imageAlt)}
-        <p>${inline(p.summary)}</p>
-        ${tags(p.tags)}${expandable(p.details)}${links(p.links)}
-      </div></article>`;
+      ${projects.length
+        ? `<div class="grid">${projects.map(projectCard).join("")}</div>`
+        : `<p class="project-list-empty">No ${categoryName.toLowerCase()} projects yet.</p>`}`;
+  }
+
+  function projectStep(step, index) {
+    const images = (step.images || []).map((image) => {
+      const caption = image.caption ? `<figcaption>${esc(image.caption)}</figcaption>` : "";
+      return `<figure class="project-image">
+        <img src="${esc(safeUrl(image.src))}" alt="${esc(image.alt)}" loading="lazy">
+        ${caption}
+      </figure>`;
+    }).join("");
+
+    return `<section class="project-step">
+      <p class="project-step-number">${String(index + 1).padStart(2, "0")}</p>
+      <div class="project-step-content">
+        <h2>${esc(step.title)}</h2>
+        ${step.text ? `<div class="prose">${md(step.text)}</div>` : ""}
+        ${images ? `<div class="project-media">${images}</div>` : ""}
+      </div>
+    </section>`;
   }
 
   function postRow(p) {
@@ -198,7 +239,8 @@
 
   /* ---------- go ---------- */
   function render() {
-    document.title = (page === "home" ? "" : (page[0].toUpperCase() + page.slice(1)) + " · ") + S.name;
+    const pageTitle = page === "university" ? "Projects" : page;
+    document.title = (page === "home" ? "" : (pageTitle[0].toUpperCase() + pageTitle.slice(1)) + " · ") + S.name;
     $("#app").innerHTML = (pages[page] || pages.home)();
     window.scrollTo(0, 0);
   }

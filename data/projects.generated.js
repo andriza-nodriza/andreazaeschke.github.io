@@ -21,7 +21,10 @@ window.CONTENT.projects = [
         "label": "Source code",
         "url": "https://github.com/your-username/project-one"
       }
-    ]
+    ],
+    "walkthrough": [],
+    "id": "project-one",
+    "category": "personal"
   },
   {
     "title": "Project two",
@@ -34,7 +37,10 @@ window.CONTENT.projects = [
     ],
     "featured": true,
     "details": "",
-    "links": []
+    "links": [],
+    "walkthrough": [],
+    "id": "project-two",
+    "category": "personal"
   }
 ];
 window.CONTENT.university = [
@@ -49,12 +55,10 @@ window.CONTENT.university = [
       "Data analysis"
     ],
     "details": "## What I did\n\nExplain the problem, your approach and what you learned.\n\n## Result\n\nGrade, outcome, or what you'd do differently next time.",
-    "links": [
-      {
-        "label": "Report (PDF)",
-        "url": "files/report.pdf"
-      }
-    ]
+    "links": [],
+    "walkthrough": [],
+    "id": "2026-01-course-project",
+    "category": "university"
   },
   {
     "title": "Another course project",
@@ -65,6 +69,9 @@ window.CONTENT.university = [
       "Team project"
     ],
     "details": "",
-    "links": []
+    "links": [],
+    "walkthrough": [],
+    "id": "2026-02-another-course-project",
+    "category": "university"
   }
 ];

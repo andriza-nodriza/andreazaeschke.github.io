@@ -10,5 +10,6 @@
   "links": [
     { "label": "Live demo", "url": "https://example.com" },
     { "label": "Source code", "url": "https://github.com/your-username/project-one" }
-  ]
+  ],
+  "walkthrough": []
 }

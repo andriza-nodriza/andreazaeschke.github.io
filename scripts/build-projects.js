@@ -43,6 +43,41 @@ function validateProject(project, file) {
         isRecord(link) && typeof link.label === "string" && typeof link.url === "string"))) {
     throw new Error(`${file}: "links" must be an array of objects with "label" and "url" strings.`);
   }
+
+  if (project.walkthrough !== undefined && !Array.isArray(project.walkthrough)) {
+    throw new Error(`${file}: "walkthrough" must be an array of process steps.`);
+  }
+
+  for (const [stepIndex, step] of (project.walkthrough || []).entries()) {
+    const stepFile = `${file}: walkthrough step ${stepIndex + 1}`;
+    if (!isRecord(step)) {
+      throw new Error(`${stepFile} must be an object.`);
+    }
+
+    requireString(step, "title", stepFile);
+    if (step.text !== undefined && typeof step.text !== "string") {
+      throw new Error(`${stepFile}: "text" must be a string.`);
+    }
+    if (step.media !== undefined) {
+      throw new Error(`${stepFile}: replace "media" with an "images" array.`);
+    }
+    if (step.images !== undefined && !Array.isArray(step.images)) {
+      throw new Error(`${stepFile}: "images" must be an array.`);
+    }
+
+    for (const [imageIndex, image] of (step.images || []).entries()) {
+      const imageFile = `${stepFile}, image ${imageIndex + 1}`;
+      if (!isRecord(image)) {
+        throw new Error(`${imageFile} must be an object.`);
+      }
+
+      requireString(image, "src", imageFile);
+      requireString(image, "alt", imageFile);
+      if (image.caption !== undefined && typeof image.caption !== "string") {
+        throw new Error(`${imageFile}: "caption" must be a string.`);
+      }
+    }
+  }
 }
 
 function readProjects(category) {
@@ -64,7 +99,11 @@ function readProjects(category) {
     }
 
     validateProject(project, relativePath);
-    return project;
+    return {
+      ...project,
+      id: path.basename(file, ".json"),
+      category
+    };
   });
 }
 
