@@ -16,12 +16,15 @@
   font-display: swap;
 }
 :root {
-  --bg:      #F0F0F0; /* Page background */
+  --bg:      #e7e0e0; /* Page background */
   --surface: #ffffff; /* Cards and panels */
   --ink:     #131c26; /* Primary text */
   --muted:   #5b6877; /* Secondary text */
   --line:    #d9dfe6; /* Borders and dividers */
   --accent:  #700b17; /* Links and highlights */
+  --home-background-light: url("../images/back_light.svg"); /* Replace with the light-mode background image */
+  --home-background-dark:  url("../images/back_1.svg"); /* Replace with the dark-mode background image */
+  --home-background-image: var(--home-background-light);
 
   --font-display: "Instrument Serif", Georgia, serif; /* Main titles and site name */
   --font-body:    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Body and navigation */
@@ -32,18 +35,23 @@
   :root:not([data-theme="light"]) {
     --bg: #0f151c; --surface: #17202a; --ink: #e8edf2;
     --muted: #93a1b0; --line: #26323e; --accent: #501906;
+    --home-background-image: var(--home-background-dark);
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f151c; --surface: #17202a; --ink: #e8edf2;
   --muted: #93a1b0; --line: #26323e; --accent: #bd4418;
+  --home-background-image: var(--home-background-dark);
+  color-scheme: dark;
 }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light dark; }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"]  { color-scheme: dark; }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --home-background-image: var(--home-background-light);
+}
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 1.15rem/1.65 var(--font-body);
@@ -58,9 +66,9 @@ body[data-page="about"] main::before {
   pointer-events: none;
   top: 0; /* Main starts just below the navigation divider */
   right: calc(50% - 50vw); /* Align the image with the viewport, beyond the centered content column */
-  width: min(80vw, 75rem); /* Scale with the screen, up to 75rem wide */
+  width: min(60vw, 75rem); /* Scale with the screen, up to 75rem wide */
   aspect-ratio: 339 / 293; /* Preserve the original image proportions */
-  background: url("../images/back_1.svg") no-repeat center / contain; /* Background illustration */
+  background: var(--home-background-image) no-repeat center / contain;
   opacity: .6; /* Lower this to make the image fainter */
 }
 body > header { position: relative; z-index: 2; }
@@ -89,7 +97,7 @@ p { margin: 0 0 1rem; }
   display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
 }
 #site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
-.brand { font-size: 1.15rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand { font-size: 1.55rem; color: var(--ink); text-decoration: none; margin-right: auto; }
 nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 1rem; letter-spacing: .01em; }
 nav a { color: var(--muted); text-decoration: none; padding: .2rem 0; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--ink); }
@@ -108,6 +116,14 @@ nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accen
 /* ---------- home ---------- */
 .hero { padding: 2rem 0 3.5rem; max-width: 44rem; }
 .hero h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); margin-bottom: .6rem; }
+.hero .home-title { margin-bottom: .6rem; font-size: 0; line-height: 0; }
+.hero .home-mark { width: min(100%, 30rem); height: auto; }
+body[data-page="home"] .home-standing {
+  position: fixed; z-index: 2; right: clamp(.5rem, 2vw, 1.5rem); bottom: 0;
+  width: min(52vw, 34rem); max-height: 70vh; object-fit: contain;
+  object-position: right bottom; pointer-events: none; user-select: none;
+  will-change: transform;
+}
 .tagline { font-size: 1.35rem; color: var(--muted); margin-bottom: 1.5rem; }
 section { margin-top: 3rem; }
 section > h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
@@ -180,6 +196,7 @@ details[open] summary { margin-bottom: .8rem; }
 .project-image figcaption { padding-top: .5rem; color: var(--muted); font-size: .9rem; }
 .project-walkthrough-empty { max-width: 48rem; padding: 1.5rem 0; color: var(--muted); }
 @media (max-width: 40rem) {
+  body[data-page="home"] .home-standing { width: min(58vw, 22rem); max-height: 58vh; }
   .project-intro { margin-bottom: 2.5rem; }
   .project-step { grid-template-columns: 1fr; gap: .2rem; padding: 1.75rem 0; }
   .project-step-number { margin-bottom: .25rem; }

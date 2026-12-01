@@ -54,6 +54,15 @@
     ? `<p class="links">${arr.map((l) => `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</p>` : "";
   const projectHref = (p) =>
     `project.html?${new URLSearchParams({ category: p.category, id: p.id })}`;
+  const isDarkTheme = () => {
+    const theme = document.documentElement.dataset.theme;
+    return theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+  const homeMarkSrc = () => `images/home_text_${isDarkTheme() ? "dark" : "light"}.svg`;
+  const syncHomeMark = () => {
+    const mark = $("#home-mark");
+    if (mark) mark.src = homeMarkSrc();
+  };
 
   /* ---------- header & footer ---------- */
   function drawChrome() {
@@ -80,6 +89,7 @@
         : matchMedia("(prefers-color-scheme: dark)").matches;
       root.dataset.theme = dark ? "light" : "dark";
       try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      syncHomeMark();
     });
   }
 
@@ -88,11 +98,10 @@
     home() {
       const featured = C.projects.filter((p) => p.featured);
       const latest = C.posts[0];
+      const homeMarkAlt = [`Hi there! I'm ${S.name}`, C.home.intro].filter(Boolean).join(". ");
       return `
         <section class="hero">
-          <h1>${esc(S.name)}</h1>
-          <p class="tagline">${esc(S.tagline)}</p>
-          <div class="prose">${md(C.home.intro)}</div>
+          <h1 class="home-title"><img id="home-mark" class="home-mark" src="${homeMarkSrc()}" alt="${esc(homeMarkAlt)}"></h1>
         </section>
         ${featured.length ? `<section><h2>Selected projects</h2><div class="grid">${featured.map(projectCard).join("")}</div>
           <p class="more"><a href="projects.html">All projects</a></p></section>` : ""}
