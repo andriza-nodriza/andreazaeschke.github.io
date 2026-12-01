@@ -1,5 +1,7 @@
 /* ============================================================
-   CONTENT: all the text and images on your site lives here.
+   CONTENT: most site text and images live here.
+   Project entries live in projects/personal/ and projects/university/; run
+   "node scripts/build-projects.js" after changing them.
 
    HOW TO WRITE LONG TEXT
    Wrap it in backticks ( ` ) and write it like normal text.
@@ -43,73 +45,6 @@ Write as much as you like here. A paragraph about how you got started, what
 you care about, what you're looking for (an internship, collaborators, a job).
 `
   },
-
-  /* ---------- UNIVERSITY ----------
-     One block per course or project. Newest first.
-     "details" is long text and opens when someone clicks "Read more". */
-  university: [
-    {
-      title: "Course or project name",
-      meta: "Autumn 2026 · Course code",
-      summary: "One or two sentences about what this was.",
-      image: "images/placeholder-1.svg",
-      imageAlt: "Screenshot of the project",
-      tags: ["Python", "Data analysis"],
-      details: `
-## What I did
-
-Explain the problem, your approach and what you learned.
-
-## Result
-
-Grade, outcome, or what you'd do differently next time.
-`,
-      links: [{ label: "Report (PDF)", url: "files/report.pdf" }]
-    },
-    {
-      title: "Another course project",
-      meta: "Spring 2026",
-      summary: "A short description.",
-      image: "",
-      tags: ["Team project"],
-      details: "",
-      links: []
-    }
-  ],
-
-  /* ---------- PERSONAL PROJECTS ----------
-     featured: true  → also shown on the home page. */
-  projects: [
-    {
-      title: "Project one",
-      meta: "2026",
-      summary: "What it is and why you built it.",
-      image: "images/placeholder-2.svg",
-      imageAlt: "Screenshot of project one",
-      tags: ["JavaScript", "Web"],
-      featured: true,
-      details: `
-## The idea
-
-Longer explanation goes here. Include what was hard and what you're proud of.
-`,
-      links: [
-        { label: "Live demo", url: "https://example.com" },
-        { label: "Source code", url: "https://github.com/your-username/project-one" }
-      ]
-    },
-    {
-      title: "Project two",
-      meta: "2025",
-      summary: "Another thing you made.",
-      image: "images/placeholder-3.svg",
-      imageAlt: "",
-      tags: ["Hardware"],
-      featured: true,
-      details: "",
-      links: []
-    }
-  ],
 
   /* ---------- INTERESTS ---------- */
   interests: [

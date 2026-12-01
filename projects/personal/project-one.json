@@ -1,0 +1,14 @@
+{
+  "title": "Project one",
+  "meta": "2026",
+  "summary": "What it is and why you built it.",
+  "image": "images/placeholder-2.svg",
+  "imageAlt": "Screenshot of project one",
+  "tags": ["JavaScript", "Web"],
+  "featured": true,
+  "details": "## The idea\n\nLonger explanation goes here. Include what was hard and what you're proud of.",
+  "links": [
+    { "label": "Live demo", "url": "https://example.com" },
+    { "label": "Source code", "url": "https://github.com/your-username/project-one" }
+  ]
+}

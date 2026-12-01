@@ -1,15 +1,16 @@
 # My personal website (starter)
 
-Plain HTML + CSS + JavaScript. No installs, no build step.
+Plain HTML + CSS + JavaScript. No packages to install. Project files use a small Node build script.
 
 ## Preview it
-Double-click `index.html`. That's it.
+Double-click `index.html`. After adding or editing a project, run `node scripts/build-projects.js` first.
 
 ## Where to edit things
 | I want to…                         | Edit this file       |
 |------------------------------------|----------------------|
 | Change my name, menu, footer links | `data/site.js`       |
-| Write about me, add projects, notes, interests | `data/content.js` |
+| Write about me, add notes, interests | `data/content.js` |
+| Add or edit a project | One JSON text file in `projects/personal/` or `projects/university/` |
 | Change colours / fonts             | top of `css/style.css` |
 | Add a new page                     | copy `interests.html`, rename it, change `data-page="..."`, add a function with that name in `js/main.js` under `pages`, and add it to `nav` in `data/site.js` |
 
@@ -20,6 +21,33 @@ In `data/content.js`, wrap text in backticks and write normally:
 ## Adding images
 1. Drop the file in `images/` (keep them under ~500 KB; resize big photos first).
 2. Use `"images/my-photo.jpg"` in the image field, or `![alt text](images/my-photo.jpg)` inside long text.
+
+## Adding a project
+Create a `.json` text file in `projects/personal/` or `projects/university/`, for example `projects/personal/my-project.json`:
+
+```json
+{
+  "title": "Project title",
+  "meta": "2026",
+  "summary": "A short description.",
+  "image": "images/my-project.png",
+  "imageAlt": "Screenshot of the project",
+  "tags": ["JavaScript", "Web"],
+  "featured": true,
+  "details": "## What I built\n\nMore information about the project.",
+  "links": [
+    { "label": "Live demo", "url": "https://example.com" }
+  ]
+}
+```
+
+`title` and `summary` are required; the other fields are optional. Set `featured` to `true` for a personal project to show it on the home page. Files are shown in filename order, so use a prefix such as `2026-01-` to control their order. Then run:
+
+```sh
+node scripts/build-projects.js
+```
+
+The script discovers `.json` files in both project folders and updates `data/projects.generated.js`. Commit that generated file along with your project files so the static site displays the latest projects.
 
 ## Publishing a new note
 Copy the block inside `posts: [ ... ]`, paste it at the top, change `id`, `title`, `date`, `summary`, `body`.

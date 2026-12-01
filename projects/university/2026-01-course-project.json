@@ -1,0 +1,12 @@
+{
+  "title": "Course or project name",
+  "meta": "Autumn 2026 · Course code",
+  "summary": "One or two sentences about what this was.",
+  "image": "images/placeholder-1.svg",
+  "imageAlt": "Screenshot of the project",
+  "tags": ["Python", "Data analysis"],
+  "details": "## What I did\n\nExplain the problem, your approach and what you learned.\n\n## Result\n\nGrade, outcome, or what you'd do differently next time.",
+  "links": [
+    { "label": "Report (PDF)", "url": "files/report.pdf" }
+  ]
+}

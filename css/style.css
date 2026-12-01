@@ -21,7 +21,7 @@
   --ink:     #131c26; /* Primary text */
   --muted:   #5b6877; /* Secondary text */
   --line:    #d9dfe6; /* Borders and dividers */
-  --accent:  #2b4eff; /* Links and highlights */
+  --accent:  #700b17; /* Links and highlights */
 
   --font-display: "Instrument Serif", Georgia, serif; /* Main titles and site name */
   --font-body:    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Body and navigation */
@@ -31,12 +31,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f151c; --surface: #17202a; --ink: #e8edf2;
-    --muted: #93a1b0; --line: #26323e; --accent: #8aa2ff;
+    --muted: #93a1b0; --line: #26323e; --accent: #501906;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f151c; --surface: #17202a; --ink: #e8edf2;
-  --muted: #93a1b0; --line: #26323e; --accent: #8aa2ff;
+  --muted: #93a1b0; --line: #26323e; --accent: #bd4418;
 }
 
 /* ---------- base ---------- */
@@ -63,7 +63,8 @@ body[data-page="about"] main::before {
   background: url("../images/back_1.svg") no-repeat center / contain; /* Background illustration */
   opacity: .6; /* Lower this to make the image fainter */
 }
-body > header, body > main, body > footer { position: relative; z-index: 1; }
+body > header { position: relative; z-index: 2; }
+body > main, body > footer { position: relative; z-index: 1; }
 main { flex: 1; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 3rem 1.25rem 4rem; }
 img { max-width: 100%; display: block; }
 a { color: var(--accent); text-underline-offset: 0.18em; }
