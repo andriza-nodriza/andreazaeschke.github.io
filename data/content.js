@@ -36,13 +36,12 @@ Hi, I'm Andrea. I'm on my 5th semester of the DDIT program at the IT-University 
 ## What I'm doing now
 
 - Finishing my third year
-- Building my own website with all my projects and interests in my free time
+- Building this website!
 - Learning more about JavaScript, web development...
 
-## A bit more
+## Contact me!
 
-Write as much as you like here. A paragraph about how you got started, what
-you care about, what you're looking for (an internship, collaborators, a job).
+
 `
   },
 

@@ -59,9 +59,12 @@
     return theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   };
   const homeMarkSrc = () => `images/home_text_${isDarkTheme() ? "dark" : "light"}.svg`;
-  const syncHomeMark = () => {
+  const brandLogoSrc = () => `images/logo_${isDarkTheme() ? "dark" : "light"}.svg`;
+  const syncThemeImages = () => {
     const mark = $("#home-mark");
     if (mark) mark.src = homeMarkSrc();
+    const logo = $("#brand-logo");
+    if (logo) logo.src = brandLogoSrc();
   };
 
   /* ---------- header & footer ---------- */
@@ -69,7 +72,7 @@
     const here = location.pathname.split("/").pop() || "index.html";
     $("#site-header").innerHTML = `
       <div class="bar">
-        <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.svg" alt="${esc(S.name)}"></a>
+        <a class="brand" href="index.html"><img id="brand-logo" class="brand-logo" src="${brandLogoSrc()}" alt="${esc(S.name)}"></a>
         <nav aria-label="Main">
           ${S.nav.map((n) => `<a href="${esc(n.href)}"${n.href === here ? ' aria-current="page"' : ""}>${esc(n.label)}</a>`).join("")}
         </nav>
@@ -84,12 +87,13 @@
 
     const root = document.documentElement;
     try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    syncThemeImages();
     $("#theme").addEventListener("click", () => {
       const dark = root.dataset.theme ? root.dataset.theme === "dark"
         : matchMedia("(prefers-color-scheme: dark)").matches;
       root.dataset.theme = dark ? "light" : "dark";
       try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-      syncHomeMark();
+      syncThemeImages();
     });
   }
 
