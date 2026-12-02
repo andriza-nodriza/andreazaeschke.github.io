@@ -58,6 +58,12 @@
     const theme = document.documentElement.dataset.theme;
     return theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   };
+  const themedImage = (image, className) => {
+    const lightSrc = image.src;
+    const darkSrc = image.darkSrc;
+    return `<img class="${className}" src="${esc(isDarkTheme() ? darkSrc : lightSrc)}"
+      data-light-src="${esc(lightSrc)}" data-dark-src="${esc(darkSrc)}" alt="${esc(image.alt || "")}">`;
+  };
   const homeMarkSrc = () => `images/home_text_${isDarkTheme() ? "dark" : "light"}.svg`;
   const brandLogoSrc = () => `images/logo_${isDarkTheme() ? "dark" : "light"}.svg`;
   const syncThemeImages = () => {
@@ -65,6 +71,9 @@
     if (mark) mark.src = homeMarkSrc();
     const logo = $("#brand-logo");
     if (logo) logo.src = brandLogoSrc();
+    document.querySelectorAll("[data-light-src][data-dark-src]").forEach((image) => {
+      image.src = isDarkTheme() ? image.dataset.darkSrc : image.dataset.lightSrc;
+    });
   };
 
   /* ---------- header & footer ---------- */
@@ -117,8 +126,17 @@
       return `
         <h1>About</h1>
         <div class="about">
-          ${a.photo ? `<img class="portrait" src="${esc(a.photo)}" alt="${esc(a.photoAlt || "")}">` : ""}
-          <div class="prose">${md(a.body)}</div>
+          <div class="about-top">
+            <div class="about-left">
+              <div class="about-full">
+                ${themedImage(a.fullAbout, "about-full-image")}
+              </div>
+              ${themedImage(a.education, "about-education")}
+            </div>
+            <div class="about-heart">
+              ${themedImage(a.heartHead, "about-heart-image")}
+            </div>
+          </div>
         </div>`;
     },
 

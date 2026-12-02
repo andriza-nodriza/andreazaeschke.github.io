@@ -18,10 +18,11 @@
 :root {
   --bg:      #e7e0e0; /* Page background */
   --surface: #ffffff; /* Cards and panels */
+  --about-panel-background: #d6970f00 ; /* About box color and transparency */
   --ink:     #131c26; /* Primary text */
   --muted:   #5b6877; /* Secondary text */
   --line:    #53884e22; /* Borders and dividers */
-  --accent:  #700b17; /* Links and highlights */
+  --accent:  #D26634; /* Links and highlights */
   --home-background-light: url("../images/back_light.svg"); /* Replace with the light-mode background image */
   --home-background-dark:  url("../images/back_dark.svg"); /* Replace with the dark-mode background image */
   --home-background-image: var(--home-background-light);
@@ -29,12 +30,13 @@
   --font-display: "Instrument Serif", Georgia, serif; /* Main titles and site name */
   --font-body:    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Body and navigation */
   --radius: 10px; /* Rounded card and dropdown corners */
-  --wrap: 62rem; /* Maximum width of page content */
+  --wrap: 78rem; /* Maximum width of page content */
+  --page-gutter: .75rem; /* Shared left alignment for header logo and page titles */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { 
     --bg: #0f151c; --surface: #17202a; --ink: #e8edf2;
-    --muted: #93a1b0; --line: #26323e; --accent: #501906;
+    --muted: #93a1b0; --line: #26323e; --accent: #D26634;
     --home-background-image: var(--home-background-dark);
   }
 }
@@ -53,8 +55,7 @@ body {
   min-height: 100vh; display: flex; flex-direction: column;
   position: relative; isolation: isolate;
 }
-body[data-page="home"] main::before,
-body[data-page="about"] main::before {
+body[data-page="home"] main::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -68,7 +69,7 @@ body[data-page="about"] main::before {
 }
 body > header { position: relative; z-index: 2; }
 body > main, body > footer { position: relative; z-index: 1; }
-main { flex: 1; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+main { flex: 1; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 3rem var(--page-gutter) 4rem; }
 img { max-width: 100%; display: block; }
 a { color: var(--accent); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -88,7 +89,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- header / footer ---------- */
 .bar {
-  max-width: var(--wrap); margin: 0 auto; padding: 1rem 1.25rem;
+  max-width: var(--wrap); margin: 0 auto; padding: 1rem var(--page-gutter);
   display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
 }
 #site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
@@ -135,13 +136,33 @@ section > h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
 .meta { color: var(--muted); font-size: .9rem; margin: 0 0 .6rem; }
 
 /* ---------- about ---------- */
-.about {
-  display: grid; grid-template-columns: 14rem 1fr; gap: 2.5rem; align-items: start;
-  padding: 1.5rem; background: var(--surface); border: 1px solid var(--line);
+/* Positioning: .about-top sets the columns; .about-left stacks full_about/education;
+   .about-heart occupies the right column. */
+.about { --about-panel-inset: 1rem; display: grid; gap: 1rem; }
+.about-top {
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 2.5rem; align-items: start;
+}
+.about-left { display: grid; gap: 1.5rem; align-content: start; }
+.about-full, .about-heart {
+  padding: var(--about-panel-inset); background: var(--about-panel-background);
   border-radius: var(--radius);
 }
-.portrait { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius); }
-@media (max-width: 40rem) { .about { grid-template-columns: 1fr; } .portrait { max-width: 12rem; } }
+/* Match Education's left edge to the image inside full_about's padded panel. */
+.about-education {
+  width: min(calc(100% - var(--about-panel-inset) - var(--about-panel-inset)), 28rem);
+  height: auto; margin-left: var(--about-panel-inset); justify-self: start;
+}
+.about-full img , .about-heart img { width: 100%; height: auto; }
+
+@media (max-width: 40rem) {
+  .about-top { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-full { width: 95%; justify-self: center; }
+  .about-education {
+    width: min(calc(95% - var(--about-panel-inset) - var(--about-panel-inset)), 28rem);
+    margin-left: calc(2.5% + var(--about-panel-inset));
+  }
+}
 
 /* ---------- cards ---------- */
 .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }

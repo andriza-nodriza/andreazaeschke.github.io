@@ -28,21 +28,9 @@ window.CONTENT = {
 
   /* ---------- ABOUT ---------- */
   about: {
-    photo: "images/andrea.svg",
-    photoAlt: "Portrait of me",
-    body: `
-Hi, I'm Andrea. I'm on my 5th semester of the DDIT program at the IT-University of Copenhagen.
-
-## What I'm doing now
-
-- Finishing my third year
-- Building this website!
-- Learning more about JavaScript, web development...
-
-## Contact me!
-
-
-`
+    education: { src: "images/education.svg", darkSrc: "images/education_dark.svg", alt: "Education" },
+    heartHead: { src: "images/heart_head.svg", darkSrc: "images/heart_head_dark.svg", alt: "Heart and head illustration" },
+    fullAbout: { src: "images/full_about.svg", darkSrc: "images/full_about_dark.svg", alt: "About information" }
   },
 
   /* ---------- INTERESTS ---------- */
